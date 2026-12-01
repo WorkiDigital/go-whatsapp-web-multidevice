@@ -31,6 +31,7 @@ WORKDIR /app
 
 # Copy compiled from builder.
 COPY --from=builder /app/whatsapp /app/whatsapp
+COPY docker/gowa-ui-ptbr.html /opt/gowa-ui/index.html
 COPY docker/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh && chown -R gowauser:gowa /app
 
