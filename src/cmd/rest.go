@@ -306,16 +306,24 @@ func registerUIRoute(apiGroup fiber.Router, ctx context.Context) {
 		Interval:     config.AppUIUpdateInterval,
 		PinnedSHA256: config.AppUIAssetSHA256,
 	})
-	if err := uiManager.LoadCache(); err != nil {
-		logrus.Infof("[UI_ASSET] no cached dashboard yet: %v", err)
-	}
-	if config.AppUIAutoUpdate {
-		go func() {
-			if err := uiManager.EnsureLatest(ctx); err != nil {
-				logrus.Warnf("[UI_ASSET] initial dashboard download failed: %v", err)
-			}
-		}()
-		go uiManager.StartAutoUpdate(ctx)
+	if config.AppUIBundledFile != "" {
+		// A Docker build includes a vetted Worki UI. Never replace it with an
+		// older persisted cache or a different remote release.
+		if err := uiManager.LoadBundled(config.AppUIBundledFile); err != nil {
+			logrus.Errorf("[UI_ASSET] bundled dashboard could not be loaded: %v", err)
+		}
+	} else {
+		if err := uiManager.LoadCache(); err != nil {
+			logrus.Infof("[UI_ASSET] no cached dashboard yet: %v", err)
+		}
+		if config.AppUIAutoUpdate {
+			go func() {
+				if err := uiManager.EnsureLatest(ctx); err != nil {
+					logrus.Warnf("[UI_ASSET] initial dashboard download failed: %v", err)
+				}
+			}()
+			go uiManager.StartAutoUpdate(ctx)
+		}
 	}
 
 	apiGroup.Get("/", func(c fiber.Ctx) error {

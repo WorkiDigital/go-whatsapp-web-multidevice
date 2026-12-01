@@ -1,26 +1,58 @@
-# Painel GOWA em português brasileiro — Worki Digital
+# Painel GOWA bilíngue — Worki Digital
 
-A primeira versão da localização contém 158 substituições de textos em 14 arquivos do gowa-ui. Ela foi conferida contra os arquivos da branch main do projeto de interface original. É uma tradução inicial, não uma tradução integral nem um seletor de idiomas. Não altera os identificadores internos, rotas ou credenciais da API.
+O Dockerfile da Worki compila automaticamente o frontend original gowa-ui
+(v1.10.0, commit a569697204efb8a5c92777cb4887c36adead4051) com o patch
+`patches/gowa-ui-worki.patch`. O resultado é um HTML único, autocontido.
 
-## Windows
+Em **Configurações → Idioma do painel**, ou na tela de conexão, selecione
+Português (Brasil) ou English. O português é o padrão; a preferência é salva
+no navegador e a troca recarrega o painel sem alterar as credenciais, as
+instâncias ou as sessões do WhatsApp.
 
-No clone deste backend, após atualizar a branch main:
+A localização inicial cobre navegação, títulos de páginas, configurações,
+métricas e os principais controles de dispositivos. Alguns formulários,
+mensagens de erro do servidor e textos técnicos continuam em inglês.
 
-```powershell
-git pull origin main
-powershell -NoProfile -ExecutionPolicy Bypass -File ".\scripts\gowa-ui-ptbr.ps1" -Root "C:\caminho\gowa-ui" -Build
+## Implantação no EasyPanel
+
+- Use o repositório da Worki e a branch `main`.
+- Contexto de compilação: raiz do repositório (`/`).
+- Dockerfile: `docker/golang.Dockerfile`.
+- Mantenha os volumes existentes de dados e a configuração do serviço.
+- Reimplante para reconstruir a imagem. Não é necessário criar um fork
+  separado de gowa-ui, copiar HTML manualmente ou alterar credenciais.
+
+A imagem define `APP_UI_BUNDLED_FILE=/app/worki-ui/index.html`. O backend
+carrega esse arquivo antes de qualquer cache remoto, não sobrescreve
+`storages/ui/index.html` e não inicia atualizações remotas do painel quando
+esse arquivo está configurado. `APP_UI_ENABLED=false` continua desabilitando
+a interface. Se houver um SHA-256 antigo em `APP_UI_ASSET_SHA256`, revise
+esse pin antes de implantar um novo painel. O pin continua sendo validado.
+
+Fora do Docker, sem `APP_UI_BUNDLED_FILE`, o comportamento original de
+download/cache do GOWA permanece disponível.
+
+## Desenvolvimento e validação
+
+Em um clone limpo de gowa-ui:
+
+```sh
+git checkout a569697204efb8a5c92777cb4887c36adead4051
+git apply /caminho/para/go-whatsapp-web-multidevice/patches/gowa-ui-worki.patch
+npm ci
+npm run typecheck
+npm run lint
+npm run test
+npm run build
 ```
 
-Substitua o caminho pelo clone local do front-end gowa-ui. Use uma versão de Node.js compatível com o package.json da interface e mantenha seu trabalho local salvo. O script cria backups .ptbr-backup, não os inclua no Git. A opção -Build instala as dependências via npm ci caso node_modules não exista, compila e verifica o contrato de HTML único, mostrando o SHA-256. Sem -Build, apenas os textos são alterados.
+O artefato é `dist/index.html`. Para desenvolvimento local do backend,
+pode-se configurar `APP_UI_BUNDLED_FILE` com o caminho absoluto desse HTML.
 
-Revise o diff no clone do front-end e execute npm run typecheck, npm run lint e npm run test antes de publicar. O resultado do build é dist/index.html.
+O script PowerShell original `scripts/gowa-ui-ptbr.ps1` é histórico; ele
+não é necessário para a nova compilação bilíngue e não deve ser aplicado
+sobre o patch.
 
-## Usar localmente no backend
-
-Depois de validar o build, faça backup do painel existente em storages/ui/index.html e copie o novo dist/index.html para esse caminho. No arquivo de ambiente **ativo** do backend (src/.env para o docker-compose deste repo), mantenha APP_UI_ENABLED=true e configure APP_UI_AUTO_UPDATE=false para não substituir o arquivo local automaticamente. Se o backend usar outro volume de armazenamento, use o caminho correspondente. Reinicie o serviço e valide a interface. Não altere credenciais e não sobrescreva o painel antes de verificar o build. Para reverter, restaure o HTML e a configuração anterior.
-
-## Distribuir via GitHub
-
-Se o fork WorkiDigital/gowa-ui estiver publicado, faça commit da tradução no próprio repositório da interface e publique uma release com o artefato gowa-ui.html e seu checksum. Somente depois configure APP_UI_REPO=WorkiDigital/gowa-ui e valide o download. Não habilite atualizações automáticas sem revisar a release. O backend permanece compatível com o painel original.
-
-A tradução das telas internas restantes, seletor de idiomas e testes de execução ainda estão pendentes.
+A implementação não altera os contratos de REST, MCP e webhooks, nem as
+dependências Go ou a versão do backend. Para atualizar a UI no futuro, revise
+o commit fixado e regenere o patch contra a nova versão, com os testes.

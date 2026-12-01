@@ -36,6 +36,7 @@ var (
 	// project released as a single HTML file; gowa fetches the latest release
 	// asset and serves it at "/".
 	AppUIEnabled        = true
+	AppUIBundledFile    = "" // immutable local dashboard; skips remote downloads when configured
 	AppUIAutoUpdate     = true
 	AppUIRepo           = "aldinokemal/gowa-ui"
 	AppUIAssetName      = "gowa-ui.html"

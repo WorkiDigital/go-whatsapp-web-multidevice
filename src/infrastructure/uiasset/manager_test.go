@@ -249,3 +249,27 @@ func TestFallbackHTMLMentionsRepoAndVersion(t *testing.T) {
 	assert.Contains(t, page, "v9.0.0")
 	assert.Contains(t, page, "aldinokemal/gowa-ui")
 }
+
+func TestLoadBundledPreservesCacheAndChecksPin(t *testing.T) {
+	cache := t.TempDir()
+	old := []byte("<html>old cache</html>")
+	require.NoError(t, os.WriteFile(filepath.Join(cache, "index.html"), old, 0o644))
+	bundled := []byte("<html lang=\"pt-BR\">Worki</html>")
+	path := filepath.Join(t.TempDir(), "index.html")
+	require.NoError(t, os.WriteFile(path, bundled, 0o644))
+
+	manager := New(Config{CacheDir: cache, PinnedSHA256: contentSHA(bundled)})
+	require.NoError(t, manager.LoadBundled(path))
+	body, etag, ok := manager.Content()
+	require.True(t, ok)
+	require.Equal(t, bundled, body)
+	require.Equal(t, contentSHA(bundled), etag)
+	cached, err := os.ReadFile(filepath.Join(cache, "index.html"))
+	require.NoError(t, err)
+	require.Equal(t, old, cached)
+
+	rejected := New(Config{CacheDir: cache, PinnedSHA256: contentSHA(old)})
+	require.Error(t, rejected.LoadBundled(path))
+	_, _, ok = rejected.Content()
+	require.False(t, ok)
+}

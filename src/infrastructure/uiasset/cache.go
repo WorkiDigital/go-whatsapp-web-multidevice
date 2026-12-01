@@ -58,6 +58,25 @@ func (m *Manager) LoadCache() error {
 	return nil
 }
 
+// LoadBundled serves a dashboard compiled into the container image without
+// reading or modifying the persisted release cache.
+func (m *Manager) LoadBundled(path string) error {
+	html, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if len(html) == 0 {
+		return fmt.Errorf("bundled dashboard is empty")
+	}
+	sha := contentSHA(html)
+	if m.cfg.PinnedSHA256 != "" && !strings.EqualFold(sha, m.cfg.PinnedSHA256) {
+		return fmt.Errorf("bundled dashboard sha256 %s does not match the pinned sha256 %s; refusing to serve",
+			sha, m.cfg.PinnedSHA256)
+	}
+	m.current.Store(&cachedAsset{html: html, sha256: sha})
+	return nil
+}
+
 func (m *Manager) persist(html []byte, tag, sha, etag string) error {
 	if err := os.MkdirAll(m.cfg.CacheDir, 0o755); err != nil {
 		return err

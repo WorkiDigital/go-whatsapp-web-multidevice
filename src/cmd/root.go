@@ -187,6 +187,9 @@ func initEnvConfig() {
 	if viper.GetString("mcp_enabled") != "" {
 		config.McpEnabled = viper.GetBool("mcp_enabled")
 	}
+	if bundledUI := viper.GetString("app_ui_bundled_file"); bundledUI != "" {
+		config.AppUIBundledFile = bundledUI
+	}
 	if viper.GetString("app_ui_auto_update") != "" {
 		config.AppUIAutoUpdate = viper.GetBool("app_ui_auto_update")
 	}
@@ -464,6 +467,12 @@ func initFlags() {
 		"ui-enabled", "",
 		config.AppUIEnabled,
 		`serve the gowa-ui dashboard at "/" --ui-enabled <bool>`,
+	)
+	rootCmd.PersistentFlags().StringVar(
+		&config.AppUIBundledFile,
+		"ui-bundled-file",
+		config.AppUIBundledFile,
+		"read a trusted local single-file dashboard instead of downloading a GitHub release",
 	)
 	rootCmd.PersistentFlags().BoolVarP(
 		&config.AppUIAutoUpdate,

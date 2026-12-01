@@ -1,0 +1,1573 @@
+diff --git a/index.html b/index.html
+index 0c507d2..a443995 100644
+--- a/index.html
++++ b/index.html
+@@ -1,5 +1,5 @@
+ <!doctype html>
+-<html lang="en">
++<html lang="pt-BR">
+   <head>
+     <meta charset="UTF-8" />
+     <link
+diff --git a/src/components/layout/app-shell.tsx b/src/components/layout/app-shell.tsx
+index e034fb8..ae6d538 100644
+--- a/src/components/layout/app-shell.tsx
++++ b/src/components/layout/app-shell.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState } from 'react'
+ import {
+   LayoutDashboard,
+@@ -26,29 +27,29 @@ import { useConnection } from '@/stores/connection'
+ 
+ const navGroups = [
+   {
+-    label: 'Overview',
+-    items: [{ to: '/', label: 'Devices', icon: LayoutDashboard }],
++    label: t('Overview', 'Visão geral'),
++    items: [{ to: '/', label: t('Devices', 'Dispositivos'), icon: LayoutDashboard }],
+   },
+   {
+-    label: 'Messaging',
++    label: t('Messaging', 'Mensagens'),
+     items: [
+-      { to: '/messaging', label: 'Messaging', icon: Send },
+-      { to: '/scheduled', label: 'Scheduled', icon: CalendarClock },
+-      { to: '/chats', label: 'Chats', icon: MessagesSquare },
++      { to: '/messaging', label: t('Messaging', 'Mensagens'), icon: Send },
++      { to: '/scheduled', label: t('Scheduled', 'Agendamentos'), icon: CalendarClock },
++      { to: '/chats', label: t('Chats', 'Conversas'), icon: MessagesSquare },
+     ],
+   },
+   {
+-    label: 'Directory',
++    label: t('Directory', 'Diretório'),
+     items: [
+-      { to: '/groups', label: 'Groups', icon: Users },
+-      { to: '/account', label: 'Account', icon: UserRound },
++      { to: '/groups', label: t('Groups', 'Grupos'), icon: Users },
++      { to: '/account', label: t('Account', 'Conta'), icon: UserRound },
+     ],
+   },
+   {
+-    label: 'System',
++    label: t('System', 'Sistema'),
+     items: [
+-      { to: '/misc', label: 'Channels & Calls', icon: Wrench },
+-      { to: '/settings', label: 'Settings', icon: Settings },
++      { to: '/misc', label: t('Channels & Calls', 'Canais e chamadas'), icon: Wrench },
++      { to: '/settings', label: t('Settings', 'Configurações'), icon: Settings },
+     ],
+   },
+ ]
+@@ -138,7 +139,7 @@ export function AppShell() {
+             <Button
+               variant="ghost"
+               size="icon"
+-              aria-label="Open navigation"
++              aria-label={t('Open navigation', 'Abrir navegação')}
+               onClick={() => setMobileNavOpen(true)}
+             >
+               <Menu className="size-5" />
+diff --git a/src/components/layout/device-switcher.tsx b/src/components/layout/device-switcher.tsx
+index ebb2951..d14ec9f 100644
+--- a/src/components/layout/device-switcher.tsx
++++ b/src/components/layout/device-switcher.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useEffect } from 'react'
+ import { Smartphone } from 'lucide-react'
+ import {
+@@ -36,7 +37,7 @@ export function DeviceSwitcher() {
+     <Select value={selectedDeviceId ?? undefined} onValueChange={selectDevice}>
+       <SelectTrigger size="sm" className="w-36 sm:w-44 md:w-56">
+         <Smartphone className="text-muted-foreground size-4 shrink-0" />
+-        <SelectValue placeholder="Select device" />
++        <SelectValue placeholder={t('Select device', 'Selecionar dispositivo')} />
+       </SelectTrigger>
+       <SelectContent>
+         {devices.map((device) => (
+diff --git a/src/components/layout/theme-toggle.tsx b/src/components/layout/theme-toggle.tsx
+index af99614..da8bb7c 100644
+--- a/src/components/layout/theme-toggle.tsx
++++ b/src/components/layout/theme-toggle.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { Moon, Sun } from 'lucide-react'
+ import { useTheme } from 'next-themes'
+ import { Button } from '@/components/ui/button'
+@@ -21,9 +22,11 @@ export function ThemeToggle() {
+         </Button>
+       </DropdownMenuTrigger>
+       <DropdownMenuContent align="end">
+-        <DropdownMenuItem onClick={() => setTheme('light')}>Light</DropdownMenuItem>
+-        <DropdownMenuItem onClick={() => setTheme('dark')}>Dark</DropdownMenuItem>
+-        <DropdownMenuItem onClick={() => setTheme('system')}>System</DropdownMenuItem>
++        <DropdownMenuItem onClick={() => setTheme('light')}>{t('Light', 'Claro')}</DropdownMenuItem>
++        <DropdownMenuItem onClick={() => setTheme('dark')}>{t('Dark', 'Escuro')}</DropdownMenuItem>
++        <DropdownMenuItem onClick={() => setTheme('system')}>
++          {t('System', 'Sistema')}
++        </DropdownMenuItem>
+       </DropdownMenuContent>
+     </DropdownMenu>
+   )
+diff --git a/src/components/layout/ws-badge.tsx b/src/components/layout/ws-badge.tsx
+index c959254..36df99a 100644
+--- a/src/components/layout/ws-badge.tsx
++++ b/src/components/layout/ws-badge.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+ import { useWsStore, type WsStatus } from '@/lib/ws'
+ import { cn } from '@/lib/utils'
+@@ -9,9 +10,9 @@ const dotStyles: Record<WsStatus, string> = {
+ }
+ 
+ const labels: Record<WsStatus, string> = {
+-  connected: 'Live updates connected',
+-  connecting: 'Live updates reconnecting…',
+-  disconnected: 'Live updates offline',
++  connected: t('Live updates connected', 'Atualizações ao vivo conectadas'),
++  connecting: t('Live updates reconnecting…', 'Reconectando atualizações ao vivo…'),
++  disconnected: t('Live updates offline', 'Atualizações ao vivo desconectadas'),
+ }
+ 
+ export function WsBadge() {
+diff --git a/src/components/shared/language-select.tsx b/src/components/shared/language-select.tsx
+new file mode 100644
+index 0000000..093634f
+--- /dev/null
++++ b/src/components/shared/language-select.tsx
+@@ -0,0 +1,25 @@
++import { Label } from '@/components/ui/label'
++import { changeLanguage, language, t } from '@/lib/worki-language'
++
++export function LanguageSelect() {
++  return (
++    <div className="flex flex-col gap-2">
++      <Label htmlFor="worki-language">{t('Language', 'Idioma')}</Label>
++      <select
++        id="worki-language"
++        className="border-input bg-background text-foreground focus-visible:ring-ring h-9 w-52 rounded-md border px-3 text-sm focus-visible:ring-2 focus-visible:outline-none"
++        value={language}
++        onChange={(event) => changeLanguage(event.target.value)}
++      >
++        <option value="pt-BR">Português (Brasil)</option>
++        <option value="en">English</option>
++      </select>
++      <p className="text-muted-foreground text-xs">
++        {t(
++          'The dashboard reloads after changing the language.',
++          'O painel é recarregado após a mudança de idioma.',
++        )}
++      </p>
++    </div>
++  )
++}
+diff --git a/src/features/devices/create-device-dialog.tsx b/src/features/devices/create-device-dialog.tsx
+index 67bb7e5..1a4bade 100644
+--- a/src/features/devices/create-device-dialog.tsx
++++ b/src/features/devices/create-device-dialog.tsx
+@@ -1,3 +1,4 @@
++import { language, t } from '@/lib/worki-language'
+ import { useState, type FormEvent } from 'react'
+ import { useMutation, useQueryClient } from '@tanstack/react-query'
+ import { Loader2, Plus } from 'lucide-react'
+@@ -29,7 +30,9 @@ export function CreateDeviceDialog() {
+   const mutation = useMutation({
+     mutationFn: addDevice,
+     onSuccess: (device) => {
+-      toast.success(`Device ${device.id} added`)
++      toast.success(
++        language === 'pt-BR' ? `Dispositivo ${device.id} adicionado` : `Device ${device.id} added`,
++      )
+       void queryClient.invalidateQueries({ queryKey: ['devices'] })
+       selectDevice(device.id)
+       setOpen(false)
+@@ -54,28 +57,38 @@ export function CreateDeviceDialog() {
+       <DialogTrigger asChild>
+         <Button>
+           <Plus className="size-4" />
+-          Add device
++          {t('Add device', 'Adicionar dispositivo')}
+         </Button>
+       </DialogTrigger>
+       <DialogContent className="sm:max-w-md">
+         <DialogHeader>
+-          <DialogTitle>Add device</DialogTitle>
++          <DialogTitle>{t('Add device', 'Adicionar dispositivo')}</DialogTitle>
+           <DialogDescription>
+-            Registers a device slot. Pair it with a phone afterwards via QR or pairing code.
++            {t(
++              'Registers a device slot. Pair it with a phone afterwards via QR or pairing code.',
++              'Cadastra um dispositivo. Depois, vincule um celular via QR Code ou código de pareamento.',
++            )}
+           </DialogDescription>
+         </DialogHeader>
+         <form className="flex flex-col gap-4" onSubmit={onSubmit}>
+           <div className="flex flex-col gap-2">
+-            <Label htmlFor="device-id">Device ID (optional)</Label>
++            <Label htmlFor="device-id">
++              {t('Device ID (optional)', 'ID do dispositivo (opcional)')}
++            </Label>
+             <Input
+               id="device-id"
+-              placeholder="auto-generated when empty"
++              placeholder={t(
++                'auto-generated when empty',
++                'gerado automaticamente se estiver vazio',
++              )}
+               value={deviceId}
+               onChange={(event) => setDeviceId(event.target.value)}
+             />
+           </div>
+           <div className="flex flex-col gap-2">
+-            <Label htmlFor="webhook-url">Webhook URL (optional)</Label>
++            <Label htmlFor="webhook-url">
++              {t('Webhook URL (optional)', 'URL do webhook (opcional)')}
++            </Label>
+             <Input
+               id="webhook-url"
+               placeholder="https://example.com/webhook"
+@@ -84,7 +97,9 @@ export function CreateDeviceDialog() {
+             />
+           </div>
+           <div className="flex flex-col gap-2">
+-            <Label htmlFor="webhook-secret">Webhook secret (optional)</Label>
++            <Label htmlFor="webhook-secret">
++              {t('Webhook secret (optional)', 'Segredo do webhook (opcional)')}
++            </Label>
+             <Input
+               id="webhook-secret"
+               value={webhookSecret}
+@@ -94,7 +109,7 @@ export function CreateDeviceDialog() {
+           <DialogFooter>
+             <Button type="submit" disabled={mutation.isPending}>
+               {mutation.isPending && <Loader2 className="size-4 animate-spin" />}
+-              Add device
++              {t('Add device', 'Adicionar dispositivo')}
+             </Button>
+           </DialogFooter>
+         </form>
+diff --git a/src/features/devices/device-card.tsx b/src/features/devices/device-card.tsx
+index 49c6395..c893710 100644
+--- a/src/features/devices/device-card.tsx
++++ b/src/features/devices/device-card.tsx
+@@ -1,3 +1,4 @@
++import { language, t } from '@/lib/worki-language'
+ import { useState } from 'react'
+ import { useMutation, useQueryClient } from '@tanstack/react-query'
+ import {
+@@ -69,7 +70,11 @@ export function DeviceCard({
+   const logout = useMutation({
+     mutationFn: () => logoutDevice(device.id),
+     onSuccess: () => {
+-      toast.success(`Logout requested for ${device.id}`)
++      toast.success(
++        language === 'pt-BR'
++          ? `Desconexão solicitada para ${device.id}`
++          : `Logout requested for ${device.id}`,
++      )
+       void invalidate()
+     },
+     onError: (error) => toast.error(toApiError(error).message),
+@@ -78,7 +83,11 @@ export function DeviceCard({
+   const reconnect = useMutation({
+     mutationFn: () => reconnectDevice(device.id),
+     onSuccess: () => {
+-      toast.success(`Reconnect requested for ${device.id}`)
++      toast.success(
++        language === 'pt-BR'
++          ? `Reconexão solicitada para ${device.id}`
++          : `Reconnect requested for ${device.id}`,
++      )
+       void invalidate()
+     },
+     onError: (error) => toast.error(toApiError(error).message),
+@@ -87,7 +96,9 @@ export function DeviceCard({
+   const remove = useMutation({
+     mutationFn: () => removeDevice(device.id),
+     onSuccess: () => {
+-      toast.success(`Device ${device.id} removed`)
++      toast.success(
++        language === 'pt-BR' ? `Dispositivo ${device.id} removido` : `Device ${device.id} removed`,
++      )
+       if (selected) selectDevice(null)
+       void invalidate()
+     },
+@@ -109,7 +120,7 @@ export function DeviceCard({
+           <div className="min-w-0">
+             <p className="truncate font-medium">{device.display_name || device.id}</p>
+             <p className="text-muted-foreground truncate text-xs">
+-              {device.jid || device.phone_number || 'not paired yet'}
++              {device.jid || device.phone_number || t('not paired yet', 'ainda não vinculado')}
+             </p>
+           </div>
+         </div>
+@@ -117,7 +128,10 @@ export function DeviceCard({
+       </CardHeader>
+       <CardContent className="text-muted-foreground text-xs">
+         <p className="truncate">ID: {device.id}</p>
+-        <p>Created {formatDate(device.created_at)}</p>
++        <p>
++          {t('Created ', 'Criado em ')}
++          {formatDate(device.created_at)}
++        </p>
+       </CardContent>
+       <CardFooter className="flex items-center justify-between gap-2">
+         <Button
+@@ -126,33 +140,41 @@ export function DeviceCard({
+           onClick={() => selectDevice(device.id)}
+           disabled={selected}
+         >
+-          {selected ? 'Selected' : 'Use this device'}
++          {selected ? t('Selected', 'Selecionado') : t('Use this device', 'Usar este dispositivo')}
+         </Button>
+         <div className="flex items-center gap-1">
+           {device.state !== 'logged_in' && (
+             <Button variant="outline" size="sm" onClick={() => onLoginQr(device)}>
+               <QrCode className="size-4" />
+-              Pair
++              {t('Pair', 'Vincular')}
+             </Button>
+           )}
+           <DropdownMenu>
+             <DropdownMenuTrigger asChild>
+-              <Button variant="ghost" size="icon" aria-label="Device actions">
++              <Button
++                variant="ghost"
++                size="icon"
++                aria-label={t('Device actions', 'Ações do dispositivo')}
++              >
+                 <MoreVertical className="size-4" />
+               </Button>
+             </DropdownMenuTrigger>
+             <DropdownMenuContent align="end">
+               <DropdownMenuItem onClick={() => onLoginQr(device)}>
+-                <QrCode className="size-4" /> Login with QR
++                <QrCode className="size-4" />
++                {t(' Login with QR', ' Conectar por QR Code')}
+               </DropdownMenuItem>
+               <DropdownMenuItem onClick={() => onLoginCode(device)}>
+-                <KeyRound className="size-4" /> Login with code
++                <KeyRound className="size-4" />
++                {t(' Login with code', ' Conectar por código')}
+               </DropdownMenuItem>
+               <DropdownMenuItem onClick={() => reconnect.mutate()}>
+-                <RefreshCw className="size-4" /> Reconnect
++                <RefreshCw className="size-4" />
++                {t(' Reconnect', ' Reconectar')}
+               </DropdownMenuItem>
+               <DropdownMenuItem onClick={() => logout.mutate()}>
+-                <Unplug className="size-4" /> Logout
++                <Unplug className="size-4" />
++                {t(' Logout', ' Desconectar')}
+               </DropdownMenuItem>
+               <DropdownMenuItem onClick={() => setWebhookOpen(true)}>
+                 <Webhook className="size-4" /> Webhook
+@@ -164,7 +186,8 @@ export function DeviceCard({
+               )}
+               <DropdownMenuSeparator />
+               <DropdownMenuItem variant="destructive" onClick={() => setConfirmDelete(true)}>
+-                <Trash2 className="size-4" /> Delete
++                <Trash2 className="size-4" />
++                {t(' Delete', ' Excluir')}
+               </DropdownMenuItem>
+             </DropdownMenuContent>
+           </DropdownMenu>
+@@ -179,19 +202,24 @@ export function DeviceCard({
+       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+         <AlertDialogContent>
+           <AlertDialogHeader>
+-            <AlertDialogTitle>Delete device {device.id}?</AlertDialogTitle>
++            <AlertDialogTitle>
++              {t('Delete device ', 'Excluir dispositivo ')}
++              {device.id}?
++            </AlertDialogTitle>
+             <AlertDialogDescription>
+-              This removes the device slot and its WhatsApp session from the server. The action
+-              cannot be undone.
++              {t(
++                'This removes the device slot and its WhatsApp session from the server. The action cannot be undone.',
++                'Isso remove o dispositivo e sua sessão do WhatsApp do servidor. A ação não pode ser desfeita.',
++              )}
+             </AlertDialogDescription>
+           </AlertDialogHeader>
+           <AlertDialogFooter>
+-            <AlertDialogCancel>Cancel</AlertDialogCancel>
++            <AlertDialogCancel>{t('Cancel', 'Cancelar')}</AlertDialogCancel>
+             <AlertDialogAction
+               onClick={() => remove.mutate()}
+               className="bg-destructive hover:bg-destructive/90 text-white"
+             >
+-              Delete
++              {t('Delete', 'Excluir')}
+             </AlertDialogAction>
+           </AlertDialogFooter>
+         </AlertDialogContent>
+diff --git a/src/features/devices/state-badge.tsx b/src/features/devices/state-badge.tsx
+index bf2fb30..bf2a672 100644
+--- a/src/features/devices/state-badge.tsx
++++ b/src/features/devices/state-badge.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { Badge } from '@/components/ui/badge'
+ import { cn } from '@/lib/utils'
+ import type { DeviceState } from '@/api/types'
+@@ -10,10 +11,10 @@ const stateStyles: Record<DeviceState, string> = {
+ }
+ 
+ const stateLabels: Record<DeviceState, string> = {
+-  logged_in: 'Logged in',
+-  connected: 'Connected',
+-  connecting: 'Connecting',
+-  disconnected: 'Disconnected',
++  logged_in: t('Logged in', 'Autenticado'),
++  connected: t('Connected', 'Conectado'),
++  connecting: t('Connecting', 'Conectando'),
++  disconnected: t('Disconnected', 'Desconectado'),
+ }
+ 
+ export function StateBadge({ state }: { state: DeviceState }) {
+diff --git a/src/features/server/metrics-card.tsx b/src/features/server/metrics-card.tsx
+index e76d3dd..a507625 100644
+--- a/src/features/server/metrics-card.tsx
++++ b/src/features/server/metrics-card.tsx
+@@ -1,3 +1,4 @@
++import { language, t } from '@/lib/worki-language'
+ import type { ReactNode } from 'react'
+ import { RefreshCw } from 'lucide-react'
+ import { appMetrics } from '@/api/app'
+@@ -36,13 +37,18 @@ export function MetricsCard() {
+     <Card>
+       <CardHeader className="flex flex-row items-start justify-between gap-4">
+         <div className="flex flex-col gap-1.5">
+-          <CardTitle>Server health</CardTitle>
+-          <CardDescription>Reported by GET /app/metrics, refreshed every 30s</CardDescription>
++          <CardTitle>{t('Server health', 'Saúde do servidor')}</CardTitle>
++          <CardDescription>
++            {t(
++              'Reported by GET /app/metrics, refreshed every 30s',
++              'Informado por GET /app/metrics, atualizado a cada 30 s',
++            )}
++          </CardDescription>
+         </div>
+         <Button
+           variant="ghost"
+           size="icon"
+-          aria-label="Refresh metrics"
++          aria-label={t('Refresh metrics', 'Atualizar métricas')}
+           disabled={isFetching}
+           onClick={() => void refetch()}
+         >
+@@ -54,38 +60,59 @@ export function MetricsCard() {
+         {error && (
+           <p className="text-muted-foreground">
+             {toApiError(error).status === 404
+-              ? 'This server does not expose /app/metrics yet (needs a newer gowa release).'
+-              : `Couldn't load metrics: ${toApiError(error).message}`}
++              ? t(
++                  'This server does not expose /app/metrics yet (needs a newer gowa release).',
++                  'Este servidor ainda não disponibiliza /app/metrics (precisa de uma versão mais recente do GOWA).',
++                )
++              : language === 'pt-BR'
++                ? `Não foi possível carregar as métricas: ${toApiError(error).message}`
++                : `Couldn't load metrics: ${toApiError(error).message}`}
+           </p>
+         )}
+         {/* A failed poll keeps the last data; hide it rather than show stale numbers. */}
+         {!error && data && memory && fs && (
+           <>
+-            <Row label="Uptime">{formatDuration(data.system.uptime_seconds)}</Row>
+-            <Row label="Devices (connected / logged in / total)">
++            <Row label={t('Uptime', 'Tempo em execução')}>
++              {formatDuration(data.system.uptime_seconds)}
++            </Row>
++            <Row
++              label={t(
++                'Devices (connected / logged in / total)',
++                'Dispositivos (conectados / autenticados / total)',
++              )}
++            >
+               {data.devices.connected} / {data.devices.logged_in} / {data.devices.total}
+             </Row>
+-            <Row label="Session store">{data.session_store}</Row>
++            <Row label={t('Session store', 'Armazenamento de sessões')}>{data.session_store}</Row>
+             {memory.process_rss_bytes !== null ? (
+-              <Row label="Memory (process)">{formatBytes(memory.process_rss_bytes)}</Row>
++              <Row label={t('Memory (process)', 'Memória (processo)')}>
++                {formatBytes(memory.process_rss_bytes)}
++              </Row>
+             ) : (
+-              <Row label="Memory (Go runtime)">{formatBytes(memory.runtime_sys_bytes)}</Row>
++              <Row label={t('Memory (Go runtime)', 'Memória (runtime Go)')}>
++                {formatBytes(memory.runtime_sys_bytes)}
++              </Row>
+             )}
+             {memory.container_bytes !== null && (
+-              <Row label="Memory (container)">
++              <Row label={t('Memory (container)', 'Memória (contêiner)')}>
+                 {formatBytes(memory.container_bytes)}
+                 {memory.container_limit_bytes !== null &&
+-                  ` of ${formatBytes(memory.container_limit_bytes)}`}
++                  (language === 'pt-BR'
++                    ? ` de ${formatBytes(memory.container_limit_bytes)}`
++                    : ` of ${formatBytes(memory.container_limit_bytes)}`)}
+               </Row>
+             )}
+             {Object.entries(data.system.folders).map(([name, folder]) => (
+-              <Row key={name} label={`Disk: ${name}`}>
+-                {formatBytes(folder.bytes)} · {folder.files.toLocaleString()} files
++              <Row key={name} label={language === 'pt-BR' ? `Disco: ${name}` : `Disk: ${name}`}>
++                {formatBytes(folder.bytes)} · {folder.files.toLocaleString()}
++                {t(' files', ' arquivos')}
+               </Row>
+             ))}
+             {fs.free_bytes !== null && fs.total_bytes !== null && (
+-              <Row label="Volume free">
+-                {formatBytes(fs.free_bytes)} of {formatBytes(fs.total_bytes)}
++              <Row label={t('Volume free', 'Espaço livre no volume')}>
++                {formatBytes(fs.free_bytes)}
++                {t(' of ', ' de ')}
++                {formatBytes(fs.total_bytes)}
+               </Row>
+             )}
+             <Row label="Goroutines">{memory.goroutines.toLocaleString()}</Row>
+diff --git a/src/lib/worki-language.test.ts b/src/lib/worki-language.test.ts
+new file mode 100644
+index 0000000..96e9c30
+--- /dev/null
++++ b/src/lib/worki-language.test.ts
+@@ -0,0 +1,15 @@
++import { describe, expect, it } from 'vitest'
++import { resolveLanguage, t } from './worki-language'
++
++describe('Worki dashboard language', () => {
++  it('defaults to Brazilian Portuguese', () => {
++    expect(resolveLanguage(null, null)).toBe('pt-BR')
++    expect(resolveLanguage('invalid', 'invalid')).toBe('pt-BR')
++    expect(t('Settings', 'Configurações')).toBe('Configurações')
++  })
++  it('preserves a saved language and allows an explicit URL override', () => {
++    expect(resolveLanguage(null, 'en')).toBe('en')
++    expect(resolveLanguage('pt-BR', 'en')).toBe('pt-BR')
++    expect(resolveLanguage('en', 'pt-BR')).toBe('en')
++  })
++})
+diff --git a/src/lib/worki-language.ts b/src/lib/worki-language.ts
+new file mode 100644
+index 0000000..e3f42d9
+--- /dev/null
++++ b/src/lib/worki-language.ts
+@@ -0,0 +1,42 @@
++// The dashboard is one self-contained HTML file. A language change reloads
++// only the browser UI; it does not change connection credentials or devices.
++export type Language = 'pt-BR' | 'en'
++
++const storageKey = 'worki-gowa-language'
++const queryKey = 'worki_lang'
++
++export function resolveLanguage(query: string | null, saved: string | null): Language {
++  if (query === 'en' || query === 'pt-BR') return query
++  return saved === 'en' ? 'en' : 'pt-BR'
++}
++
++function initialLanguage(): Language {
++  if (typeof window === 'undefined') return 'pt-BR'
++  let saved: string | null = null
++  try {
++    saved = window.localStorage.getItem(storageKey)
++  } catch {
++    // Browsers may disable storage. The URL still carries the preference.
++  }
++  return resolveLanguage(new URL(window.location.href).searchParams.get(queryKey), saved)
++}
++
++export const language = initialLanguage()
++
++export function t(en: string, pt: string): string {
++  return language === 'pt-BR' ? pt : en
++}
++
++export function changeLanguage(next: string) {
++  if ((next !== 'pt-BR' && next !== 'en') || next === language) return
++  const url = new URL(window.location.href)
++  try {
++    window.localStorage.setItem(storageKey, next)
++    url.searchParams.delete(queryKey)
++  } catch {
++    url.searchParams.set(queryKey, next)
++  }
++  // Preserve the hash route and all unrelated query parameters.
++  if (url.href === window.location.href) window.location.reload()
++  else window.location.replace(url.href)
++}
+diff --git a/src/main.tsx b/src/main.tsx
+index 23adfd7..40241ff 100644
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -8,6 +8,9 @@ import { Toaster } from '@/components/ui/sonner'
+ import { TooltipProvider } from '@/components/ui/tooltip'
+ import './index.css'
+ import App from './App.tsx'
++import { language } from '@/lib/worki-language'
++
++document.documentElement.lang = language
+ 
+ createRoot(document.getElementById('root')!).render(
+   <StrictMode>
+diff --git a/src/pages/account.tsx b/src/pages/account.tsx
+index 36c853d..fa10048 100644
+--- a/src/pages/account.tsx
++++ b/src/pages/account.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState, type ComponentType, type ReactNode } from 'react'
+ import {
+   CircleUserRound,
+@@ -43,28 +44,28 @@ interface LookupType {
+ const lookups: LookupType[] = [
+   {
+     value: 'info',
+-    label: 'User info',
++    label: t('User info', 'Informações do usuário'),
+     description: "Look up a user's public info by phone or LID.",
+     icon: UserRoundSearch,
+     form: <UserInfoForm />,
+   },
+   {
+     value: 'check',
+-    label: 'User check',
++    label: t('User check', 'Verificar usuário'),
+     description: 'Check whether a number is on WhatsApp.',
+     icon: UserRoundCheck,
+     form: <UserCheckForm />,
+   },
+   {
+     value: 'avatar',
+-    label: 'Avatar',
++    label: t('Avatar', 'Foto de perfil'),
+     description: 'Fetch a profile picture by phone or group.',
+     icon: Image,
+     form: <AvatarForm />,
+   },
+   {
+     value: 'business',
+-    label: 'Business profile',
++    label: t('Business profile', 'Perfil comercial'),
+     description: "Fetch a WhatsApp Business account's public profile.",
+     icon: Store,
+     form: <BusinessProfileForm />,
+@@ -80,7 +81,7 @@ function LookupPanel() {
+       {/* Lookup picker: vertical list on desktop */}
+       <div className="hidden flex-col gap-1 lg:flex">
+         <p className="text-muted-foreground px-3 text-[11px] font-medium tracking-wider uppercase">
+-          Lookup
++          {t('Lookup', 'Consultar')}
+         </p>
+         {lookups.map(({ value, label, icon: Icon }) => (
+           <button
+@@ -103,7 +104,7 @@ function LookupPanel() {
+ 
+       {/* Lookup picker: dropdown on mobile */}
+       <div className="flex flex-col gap-2 lg:hidden">
+-        <Label>Lookup type</Label>
++        <Label>{t('Lookup type', 'Tipo de consulta')}</Label>
+         <Select value={type} onValueChange={setType}>
+           <SelectTrigger>
+             <SelectValue />
+@@ -137,8 +138,11 @@ export default function AccountPage() {
+   return (
+     <>
+       <PageHeader
+-        title="Account"
+-        description="Profile, privacy, contacts and lookups for the selected device."
++        title={t('Account', 'Conta')}
++        description={t(
++          'Profile, privacy, contacts and lookups for the selected device.',
++          'Perfil, privacidade, contatos e consultas do dispositivo selecionado.',
++        )}
+       />
+       {!device ? (
+         <DeviceGuard />
+@@ -147,25 +151,46 @@ export default function AccountPage() {
+           <TabsList>
+             <TabsTrigger value="profile">
+               <CircleUserRound className="size-4" />
+-              My profile
++              {t('My profile', 'Meu perfil')}
+             </TabsTrigger>
+             <TabsTrigger value="lookup">
+               <ScanSearch className="size-4" />
+-              Lookup
++              {t('Lookup', 'Consultar')}
+             </TabsTrigger>
+           </TabsList>
+           <TabsContent value="profile" className="flex max-w-2xl flex-col gap-4">
+             <MyProfileCard />
+-            <ActionCard title="Change avatar" description="Update your own profile picture.">
++            <ActionCard
++              title={t('Change avatar', 'Alterar foto de perfil')}
++              description={t('Update your own profile picture.', 'Atualize sua foto de perfil.')}
++            >
+               <ChangeAvatarForm />
+             </ActionCard>
+-            <ActionCard title="Change push name" description="Update your WhatsApp display name.">
++            <ActionCard
++              title={t('Change push name', 'Alterar nome de exibição')}
++              description={t(
++                'Update your WhatsApp display name.',
++                'Atualize seu nome de exibição no WhatsApp.',
++              )}
++            >
+               <PushnameForm />
+             </ActionCard>
+-            <ActionCard title="My privacy" description="Your current privacy settings.">
++            <ActionCard
++              title={t('My privacy', 'Minha privacidade')}
++              description={t(
++                'Your current privacy settings.',
++                'Suas configurações atuais de privacidade.',
++              )}
++            >
+               <PrivacyView />
+             </ActionCard>
+-            <ActionCard title="My contacts" description="Contacts synced to this device.">
++            <ActionCard
++              title={t('My contacts', 'Meus contatos')}
++              description={t(
++                'Contacts synced to this device.',
++                'Contatos sincronizados com este dispositivo.',
++              )}
++            >
+               <ContactsView />
+             </ActionCard>
+           </TabsContent>
+diff --git a/src/pages/chats.tsx b/src/pages/chats.tsx
+index 69ec29c..d9dc3ef 100644
+--- a/src/pages/chats.tsx
++++ b/src/pages/chats.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useRef, useState } from 'react'
+ import { MessagesSquare } from 'lucide-react'
+ import { ChatList } from '@/features/chat/chat-list'
+@@ -24,7 +25,13 @@ export default function ChatsPage() {
+   if (!device) {
+     return (
+       <div className="flex flex-col gap-4">
+-        <PageHeader title="Chats" description="Stored conversations for this device." />
++        <PageHeader
++          title={t('Chats', 'Conversas')}
++          description={t(
++            'Stored conversations for this device.',
++            'Conversas armazenadas neste dispositivo.',
++          )}
++        />
+         <DeviceGuard />
+       </div>
+     )
+@@ -32,7 +39,13 @@ export default function ChatsPage() {
+ 
+   return (
+     <div className="flex flex-col gap-4 lg:h-[calc(100svh-8.5rem)]">
+-      <PageHeader title="Chats" description="Stored conversations for this device." />
++      <PageHeader
++        title={t('Chats', 'Conversas')}
++        description={t(
++          'Stored conversations for this device.',
++          'Conversas armazenadas neste dispositivo.',
++        )}
++      />
+       <div className="grid gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-[320px_1fr]">
+         <Card className="h-[24rem] overflow-hidden p-3 lg:h-auto lg:min-h-0">
+           <ChatList
+diff --git a/src/pages/connect.tsx b/src/pages/connect.tsx
+index 2808e03..7411130 100644
+--- a/src/pages/connect.tsx
++++ b/src/pages/connect.tsx
+@@ -1,3 +1,5 @@
++import { t } from '@/lib/worki-language'
++import { LanguageSelect } from '@/components/shared/language-select'
+ import { useState, type FormEvent } from 'react'
+ import { Loader2 } from 'lucide-react'
+ import { Navigate, useNavigate } from 'react-router-dom'
+@@ -11,11 +13,22 @@ import { isRemoteInsecureHttp, normalizeBaseUrl } from '@/lib/url'
+ import { useConnection, type TestResult } from '@/stores/connection'
+ 
+ const errorMessages: Record<Exclude<TestResult, 'ok'>, string> = {
+-  unauthorized: 'The server rejected these credentials (401).',
+-  'not-gowa': 'That URL answered, but it does not look like a gowa server.',
+-  unreachable: 'Could not reach the server. Check the URL and that gowa is running.',
+-  insecure:
++  unauthorized: t(
++    'The server rejected these credentials (401).',
++    'O servidor rejeitou estas credenciais (401).',
++  ),
++  'not-gowa': t(
++    'That URL answered, but it does not look like a gowa server.',
++    'A URL respondeu, mas não parece ser um servidor GOWA.',
++  ),
++  unreachable: t(
++    'Could not reach the server. Check the URL and that gowa is running.',
++    'Não foi possível acessar o servidor. Confira a URL e se o GOWA está em execução.',
++  ),
++  insecure: t(
+     'Credentials are not sent to a remote HTTP server. Use HTTPS, or allow insecure HTTP for a server you trust.',
++    'As credenciais não são enviadas a servidores HTTP remotos. Use HTTPS ou permita HTTP inseguro apenas para um servidor confiável.',
++  ),
+ }
+ 
+ export default function ConnectPage() {
+@@ -65,16 +78,21 @@ export default function ConnectPage() {
+       <Card className="animate-in fade-in slide-in-from-bottom-2 relative w-full max-w-md duration-500">
+         <CardHeader>
+           <Logo className="mb-2 [&_img]:size-10 [&_span]:text-xl" />
+-          <CardTitle>Connect to your gowa server</CardTitle>
++          <CardTitle>{t('Connect to your gowa server', 'Conecte-se ao servidor GOWA')}</CardTitle>
+           <CardDescription>
+-            The server URL and optional basic-auth credentials are stored in this browser only. An
+-            address without a scheme is treated as HTTPS.
++            {t(
++              'The server URL and optional basic-auth credentials are stored in this browser only. An address without a scheme is treated as HTTPS.',
++              'A URL do servidor e as credenciais opcionais de autenticação básica ficam armazenadas apenas neste navegador. Um endereço sem protocolo é tratado como HTTPS.',
++            )}
+           </CardDescription>
+         </CardHeader>
+         <CardContent>
++          <div className="mb-4">
++            <LanguageSelect />
++          </div>
+           <form className="flex flex-col gap-4" onSubmit={onSubmit}>
+             <div className="flex flex-col gap-2">
+-              <Label htmlFor="server-url">Server URL</Label>
++              <Label htmlFor="server-url">{t('Server URL', 'URL do servidor')}</Label>
+               <Input
+                 id="server-url"
+                 placeholder="http://localhost:3000"
+@@ -85,7 +103,7 @@ export default function ConnectPage() {
+             </div>
+             <div className="grid grid-cols-2 gap-3">
+               <div className="flex flex-col gap-2">
+-                <Label htmlFor="username">Username</Label>
++                <Label htmlFor="username">{t('Username', 'Usuário')}</Label>
+                 <Input
+                   id="username"
+                   autoComplete="username"
+@@ -94,7 +112,7 @@ export default function ConnectPage() {
+                 />
+               </div>
+               <div className="flex flex-col gap-2">
+-                <Label htmlFor="password">Password</Label>
++                <Label htmlFor="password">{t('Password', 'Senha')}</Label>
+                 <Input
+                   id="password"
+                   type="password"
+@@ -114,11 +132,13 @@ export default function ConnectPage() {
+                 />
+                 <div className="flex flex-col gap-1">
+                   <Label htmlFor="allow-insecure-http" className="leading-snug font-normal">
+-                    Allow credentials over HTTP
++                    {t('Allow credentials over HTTP', 'Permitir credenciais via HTTP')}
+                   </Label>
+                   <p className="text-muted-foreground text-xs">
+-                    The username and password would be readable on this connection. Enable this only
+-                    for a server you trust that cannot use HTTPS.
++                    {t(
++                      'The username and password would be readable on this connection. Enable this only for a server you trust that cannot use HTTPS.',
++                      'O usuário e a senha podem ser lidos nesta conexão. Ative esta opção apenas para um servidor confiável que não possa usar HTTPS.',
++                    )}
+                   </p>
+                 </div>
+               </div>
+@@ -126,12 +146,18 @@ export default function ConnectPage() {
+             {error && <p className="text-destructive text-sm">{error}</p>}
+             {status === 'unauthorized' && !error && (
+               <p className="text-destructive text-sm">
+-                The stored credentials were rejected — enter them again.
++                {t(
++                  'The stored credentials were rejected — enter them again.',
++                  'As credenciais armazenadas foram rejeitadas. Informe-as novamente.',
++                )}
+               </p>
+             )}
+             {status === 'unreachable' && !error && (
+               <p className="text-muted-foreground text-sm">
+-                The stored server was unreachable — check it and reconnect.
++                {t(
++                  'The stored server was unreachable — check it and reconnect.',
++                  'O servidor salvo está inacessível. Verifique-o e conecte-se novamente.',
++                )}
+               </p>
+             )}
+             {status === 'insecure' && !error && (
+@@ -139,7 +165,7 @@ export default function ConnectPage() {
+             )}
+             <Button type="submit" disabled={submitting || !url.trim()}>
+               {submitting && <Loader2 className="size-4 animate-spin" />}
+-              Connect
++              {t('Connect', 'Conectar')}
+             </Button>
+           </form>
+         </CardContent>
+diff --git a/src/pages/dashboard.tsx b/src/pages/dashboard.tsx
+index cad6499..24e37f8 100644
+--- a/src/pages/dashboard.tsx
++++ b/src/pages/dashboard.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState } from 'react'
+ import { Smartphone } from 'lucide-react'
+ import { EmptyState } from '@/components/shared/empty-state'
+@@ -20,15 +21,19 @@ export default function DashboardPage() {
+   return (
+     <div className="flex flex-col gap-4">
+       <PageHeader
+-        title="Devices"
+-        description="WhatsApp accounts connected to this server"
++        title={t('Devices', 'Dispositivos')}
++        description={t(
++          'WhatsApp accounts connected to this server',
++          'Contas do WhatsApp conectadas a este servidor',
++        )}
+         actions={<CreateDeviceDialog />}
+       />
+ 
+       {error && (
+         <Card className="border-destructive/50">
+           <CardContent className="text-destructive py-4 text-sm">
+-            Failed to load devices: {toApiError(error).message}
++            {t('Failed to load devices: ', 'Falha ao carregar dispositivos: ')}
++            {toApiError(error).message}
+           </CardContent>
+         </Card>
+       )}
+@@ -43,8 +48,11 @@ export default function DashboardPage() {
+       {devices && devices.length === 0 && (
+         <EmptyState
+           icon={Smartphone}
+-          title="No devices yet"
+-          hint="Add a device slot, then pair it with your phone via QR or pairing code."
++          title={t('No devices yet', 'Nenhum dispositivo cadastrado')}
++          hint={t(
++            'Add a device slot, then pair it with your phone via QR or pairing code.',
++            'Adicione um dispositivo e vincule seu celular via QR Code ou código de pareamento.',
++          )}
+         />
+       )}
+ 
+diff --git a/src/pages/groups.tsx b/src/pages/groups.tsx
+index 58bebcd..d026f17 100644
+--- a/src/pages/groups.tsx
++++ b/src/pages/groups.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState } from 'react'
+ import { Eye, Link, Plus } from 'lucide-react'
+ import { PageHeader } from '@/components/shared/page-header'
+@@ -50,19 +51,25 @@ export default function GroupsPage() {
+   return (
+     <>
+       <PageHeader
+-        title="Groups"
+-        description="Groups this device belongs to — select one to manage it."
++        title={t('Groups', 'Grupos')}
++        description={t(
++          'Groups this device belongs to — select one to manage it.',
++          'Grupos dos quais este dispositivo participa. Selecione um para gerenciá-lo.',
++        )}
+         actions={
+           <>
+             <HeaderDialog
+               trigger={
+                 <Button variant="outline" size="sm">
+                   <Eye className="size-4" />
+-                  Preview link
++                  {t('Preview link', 'Visualizar link')}
+                 </Button>
+               }
+-              title="Group info from link"
+-              description="Preview a group before joining."
++              title={t('Group info from link', 'Informações do grupo pelo link')}
++              description={t(
++                'Preview a group before joining.',
++                'Visualize um grupo antes de entrar.',
++              )}
+             >
+               <InfoFromLinkForm />
+             </HeaderDialog>
+@@ -70,11 +77,14 @@ export default function GroupsPage() {
+               trigger={
+                 <Button variant="outline" size="sm">
+                   <Link className="size-4" />
+-                  Join with link
++                  {t('Join with link', 'Entrar pelo link')}
+                 </Button>
+               }
+-              title="Join with link"
+-              description="Join a group from its invite link."
++              title={t('Join with link', 'Entrar pelo link')}
++              description={t(
++                'Join a group from its invite link.',
++                'Entre em um grupo pelo link de convite.',
++              )}
+             >
+               <JoinWithLinkForm />
+             </HeaderDialog>
+@@ -82,11 +92,14 @@ export default function GroupsPage() {
+               trigger={
+                 <Button size="sm">
+                   <Plus className="size-4" />
+-                  Create group
++                  {t('Create group', 'Criar grupo')}
+                 </Button>
+               }
+-              title="Create group"
+-              description="Start a new group with participants."
++              title={t('Create group', 'Criar grupo')}
++              description={t(
++                'Start a new group with participants.',
++                'Crie um novo grupo com participantes.',
++              )}
+             >
+               <CreateGroupForm />
+             </HeaderDialog>
+diff --git a/src/pages/messaging.tsx b/src/pages/messaging.tsx
+index 37faaa1..d9a36bc 100644
+--- a/src/pages/messaging.tsx
++++ b/src/pages/messaging.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState, type ComponentType, type ReactNode } from 'react'
+ import {
+   BarChart3,
+@@ -68,47 +69,69 @@ interface ComposeType {
+ 
+ const composeGroups: { label: string; items: ComposeType[] }[] = [
+   {
+-    label: 'Message',
+-    items: [{ value: 'text', label: 'Text', icon: MessageSquareText, form: <SendTextForm /> }],
++    label: t('Message', 'Mensagem'),
++    items: [
++      { value: 'text', label: t('Text', 'Texto'), icon: MessageSquareText, form: <SendTextForm /> },
++    ],
+   },
+   {
+-    label: 'Media',
++    label: t('Media', 'Mídia'),
+     items: [
+-      { value: 'image', label: 'Image', icon: Image, form: <SendImageForm /> },
+-      { value: 'video', label: 'Video', icon: Video, form: <SendVideoForm /> },
+-      { value: 'file', label: 'File', icon: FileUp, form: <SendFileForm /> },
+-      { value: 'audio', label: 'Audio', icon: Mic, form: <SendAudioForm /> },
+-      { value: 'sticker', label: 'Sticker', icon: Sticker, form: <SendStickerForm /> },
++      { value: 'image', label: t('Image', 'Imagem'), icon: Image, form: <SendImageForm /> },
++      { value: 'video', label: t('Video', 'Vídeo'), icon: Video, form: <SendVideoForm /> },
++      { value: 'file', label: t('File', 'Arquivo'), icon: FileUp, form: <SendFileForm /> },
++      { value: 'audio', label: t('Audio', 'Áudio'), icon: Mic, form: <SendAudioForm /> },
++      {
++        value: 'sticker',
++        label: t('Sticker', 'Figurinha'),
++        icon: Sticker,
++        form: <SendStickerForm />,
++      },
+     ],
+   },
+   {
+-    label: 'Rich',
++    label: t('Rich', 'Recursos avançados'),
+     items: [
+-      { value: 'contact', label: 'Contact', icon: UserRound, form: <SendContactForm /> },
+-      { value: 'location', label: 'Location', icon: MapPin, form: <SendLocationForm /> },
++      {
++        value: 'contact',
++        label: t('Contact', 'Contato'),
++        icon: UserRound,
++        form: <SendContactForm />,
++      },
++      {
++        value: 'location',
++        label: t('Location', 'Localização'),
++        icon: MapPin,
++        form: <SendLocationForm />,
++      },
+       { value: 'link', label: 'Link', icon: Link2, form: <SendLinkForm /> },
+-      { value: 'poll', label: 'Poll', icon: BarChart3, form: <SendPollForm /> },
++      { value: 'poll', label: t('Poll', 'Enquete'), icon: BarChart3, form: <SendPollForm /> },
+       {
+         value: 'interactive',
+-        label: 'Interactive',
++        label: t('Interactive', 'Interativo'),
+         icon: MousePointerClick,
+         form: <SendInteractiveForm />,
+       },
+     ],
+   },
+   {
+-    label: 'Presence',
++    label: t('Presence', 'Presença'),
+     items: [
+-      { value: 'presence', label: 'Presence', icon: Radio, form: <SendPresenceForm /> },
++      {
++        value: 'presence',
++        label: t('Presence', 'Presença'),
++        icon: Radio,
++        form: <SendPresenceForm />,
++      },
+       {
+         value: 'chat-presence',
+-        label: 'Chat presence',
++        label: t('Chat presence', 'Presença na conversa'),
+         icon: Keyboard,
+         form: <SendChatPresenceForm />,
+       },
+       {
+         value: 'subscribe-presence',
+-        label: 'Watch presence',
++        label: t('Watch presence', 'Monitorar presença'),
+         icon: UserRoundSearch,
+         form: <SubscribePresenceForm />,
+       },
+@@ -154,7 +177,7 @@ function ComposePanel() {
+ 
+       {/* Type picker: dropdown on mobile */}
+       <div className="flex flex-col gap-2 lg:hidden">
+-        <Label>Message type</Label>
++        <Label>{t('Message type', 'Tipo de mensagem')}</Label>
+         <Select value={type} onValueChange={setType}>
+           <SelectTrigger>
+             <SelectValue />
+@@ -184,26 +207,46 @@ function ComposePanel() {
+ }
+ 
+ const actions = [
+-  { value: 'react', label: 'React', render: (id: string) => <ReactForm messageId={id} /> },
+-  { value: 'update', label: 'Edit text', render: (id: string) => <UpdateForm messageId={id} /> },
+-  { value: 'read', label: 'Mark as read', render: (id: string) => <ReadForm messageId={id} /> },
++  {
++    value: 'react',
++    label: t('React', 'Reagir'),
++    render: (id: string) => <ReactForm messageId={id} />,
++  },
++  {
++    value: 'update',
++    label: t('Edit text', 'Editar texto'),
++    render: (id: string) => <UpdateForm messageId={id} />,
++  },
++  {
++    value: 'read',
++    label: t('Mark as read', 'Marcar como lida'),
++    render: (id: string) => <ReadForm messageId={id} />,
++  },
+   {
+     value: 'played',
+-    label: 'Mark audio as played',
++    label: t('Mark audio as played', 'Marcar áudio como reproduzido'),
+     render: (id: string) => <PlayedForm messageId={id} />,
+   },
+-  { value: 'star', label: 'Star / Unstar', render: (id: string) => <StarForm messageId={id} /> },
++  {
++    value: 'star',
++    label: t('Star / Unstar', 'Favoritar / Desfavoritar'),
++    render: (id: string) => <StarForm messageId={id} />,
++  },
+   {
+     value: 'revoke',
+-    label: 'Revoke (delete for everyone)',
++    label: t('Revoke (delete for everyone)', 'Apagar para todos'),
+     render: (id: string) => <RevokeForm messageId={id} />,
+   },
+   {
+     value: 'delete',
+-    label: 'Delete (for me)',
++    label: t('Delete (for me)', 'Apagar para mim'),
+     render: (id: string) => <DeleteForm messageId={id} />,
+   },
+-  { value: 'forward', label: 'Forward', render: (id: string) => <ForwardForm messageId={id} /> },
++  {
++    value: 'forward',
++    label: t('Forward', 'Encaminhar'),
++    render: (id: string) => <ForwardForm messageId={id} />,
++  },
+ ]
+ 
+ function ActPanel() {
+@@ -216,7 +259,7 @@ function ActPanel() {
+       <CardContent className="flex flex-col gap-4">
+         <div className="grid gap-4 sm:grid-cols-2">
+           <div className="flex flex-col gap-2">
+-            <Label htmlFor="act-message-id">Message ID</Label>
++            <Label htmlFor="act-message-id">{t('Message ID', 'ID da mensagem')}</Label>
+             <Input
+               id="act-message-id"
+               className="font-mono"
+@@ -226,7 +269,7 @@ function ActPanel() {
+             />
+           </div>
+           <div className="flex flex-col gap-2">
+-            <Label>Action</Label>
++            <Label>{t('Action', 'Ação')}</Label>
+             <Select value={action} onValueChange={setAction}>
+               <SelectTrigger>
+                 <SelectValue />
+@@ -255,7 +298,7 @@ export default function MessagingPage() {
+   return (
+     <>
+       <PageHeader
+-        title="Messaging"
++        title={t('Messaging', 'Mensagens')}
+         description="Pick a recipient once, then compose messages or act on existing ones."
+       />
+       {device === null ? (
+diff --git a/src/pages/misc.tsx b/src/pages/misc.tsx
+index 2876092..27f3170 100644
+--- a/src/pages/misc.tsx
++++ b/src/pages/misc.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { Compass, Newspaper, PhoneOff } from 'lucide-react'
+ import { ActionCard } from '@/components/shared/action-card'
+ import { PageHeader } from '@/components/shared/page-header'
+@@ -15,8 +16,11 @@ export default function MiscPage() {
+   return (
+     <div className="flex flex-col gap-4">
+       <PageHeader
+-        title="Channels & Calls"
+-        description="Follow and find channels, read their posts and engagement, and handle calls."
++        title={t('Channels & Calls', 'Canais e chamadas')}
++        description={t(
++          'Follow and find channels, read their posts and engagement, and handle calls.',
++          'Siga e encontre canais, consulte publicações e interações e gerencie chamadas.',
++        )}
+       />
+ 
+       {!device ? (
+@@ -26,46 +30,61 @@ export default function MiscPage() {
+           <TabsList>
+             <TabsTrigger value="following">
+               <Newspaper className="size-4" />
+-              Following
++              {t('Following', 'Seguindo')}
+             </TabsTrigger>
+             <TabsTrigger value="discover">
+               <Compass className="size-4" />
+-              Discover
++              {t('Discover', 'Descobrir')}
+             </TabsTrigger>
+             <TabsTrigger value="calls">
+               <PhoneOff className="size-4" />
+-              Calls
++              {t('Calls', 'Chamadas')}
+             </TabsTrigger>
+           </TabsList>
+           <TabsContent value="following" className="grid items-start gap-4 lg:grid-cols-[3fr_2fr]">
+-            <ActionCard title="Newsletters" description="Channels this device follows.">
++            <ActionCard
++              title={t('Newsletters', 'Canais')}
++              description={t('Channels this device follows.', 'Canais que este dispositivo segue.')}
++            >
+               <NewsletterList />
+             </ActionCard>
+             <ActionCard
+-              title="Live updates"
+-              description="Counter subscriptions GOWA keeps renewing until stopped or restarted."
++              title={t('Live updates', 'Atualizações ao vivo')}
++              description={t(
++                'Counter subscriptions GOWA keeps renewing until stopped or restarted.',
++                'Inscrições em contadores renovadas pelo GOWA até serem interrompidas ou reiniciadas.',
++              )}
+             >
+               <LiveUpdatesList />
+             </ActionCard>
+           </TabsContent>
+           <TabsContent value="discover" className="grid items-start gap-4 lg:grid-cols-2">
+             <ActionCard
+-              title="Find channels"
+-              description="Browse WhatsApp's channel directory or search it by name."
++              title={t('Find channels', 'Encontrar canais')}
++              description={t(
++                "Browse WhatsApp's channel directory or search it by name.",
++                'Explore o diretório de canais do WhatsApp ou pesquise pelo nome.',
++              )}
+             >
+               <ChannelDirectory />
+             </ActionCard>
+             <ActionCard
+-              title="Look up channel"
+-              description="Get a channel's details by ID or invite link, without following it."
++              title={t('Look up channel', 'Consultar canal')}
++              description={t(
++                "Get a channel's details by ID or invite link, without following it.",
++                'Consulte detalhes de um canal pelo ID ou link de convite, sem segui-lo.',
++              )}
+             >
+               <ChannelLookupForm />
+             </ActionCard>
+           </TabsContent>
+           <TabsContent value="calls" className="max-w-xl">
+             <ActionCard
+-              title="Reject call"
+-              description="Reject an incoming call using the caller JID and call ID from the webhook."
++              title={t('Reject call', 'Rejeitar chamada')}
++              description={t(
++                'Reject an incoming call using the caller JID and call ID from the webhook.',
++                'Rejeite uma chamada usando o JID do contato e o ID da chamada recebidos pelo webhook.',
++              )}
+             >
+               <CallRejectForm />
+             </ActionCard>
+diff --git a/src/pages/scheduled.tsx b/src/pages/scheduled.tsx
+index 6a515b3..862dd09 100644
+--- a/src/pages/scheduled.tsx
++++ b/src/pages/scheduled.tsx
+@@ -1,3 +1,4 @@
++import { t } from '@/lib/worki-language'
+ import { useState, type ComponentType } from 'react'
+ import { keepPreviousData, useQueryClient } from '@tanstack/react-query'
+ import {
+@@ -50,29 +51,29 @@ import { usePrivateQuery } from '@/lib/private-query'
+ const PAGE_SIZE = 25
+ 
+ const STATUS_FILTERS: { value: ScheduleStatus | 'all'; label: string }[] = [
+-  { value: 'all', label: 'All' },
+-  { value: 'active', label: 'Active' },
+-  { value: 'running', label: 'Running' },
+-  { value: 'paused', label: 'Paused' },
+-  { value: 'completed', label: 'Completed' },
+-  { value: 'failed', label: 'Failed' },
+-  { value: 'cancelled', label: 'Cancelled' },
++  { value: 'all', label: t('All', 'Todos') },
++  { value: 'active', label: t('Active', 'Ativo') },
++  { value: 'running', label: t('Running', 'Em execução') },
++  { value: 'paused', label: t('Paused', 'Pausado') },
++  { value: 'completed', label: t('Completed', 'Concluído') },
++  { value: 'failed', label: t('Failed', 'Falhou') },
++  { value: 'cancelled', label: t('Cancelled', 'Cancelado') },
+ ]
+ 
+ // The eleven kinds a scheduled send can be, in the order the compose forms
+ // present them.
+ const MESSAGE_TYPES: { value: string; label: string }[] = [
+-  { value: 'text', label: 'Text' },
+-  { value: 'image', label: 'Image' },
+-  { value: 'video', label: 'Video' },
+-  { value: 'audio', label: 'Audio' },
+-  { value: 'file', label: 'File' },
+-  { value: 'sticker', label: 'Sticker' },
+-  { value: 'contact', label: 'Contact' },
++  { value: 'text', label: t('Text', 'Texto') },
++  { value: 'image', label: t('Image', 'Imagem') },
++  { value: 'video', label: t('Video', 'Vídeo') },
++  { value: 'audio', label: t('Audio', 'Áudio') },
++  { value: 'file', label: t('File', 'Arquivo') },
++  { value: 'sticker', label: t('Sticker', 'Figurinha') },
++  { value: 'contact', label: t('Contact', 'Contato') },
+   { value: 'link', label: 'Link' },
+-  { value: 'location', label: 'Location' },
+-  { value: 'poll', label: 'Poll' },
+-  { value: 'forward', label: 'Forward' },
++  { value: 'location', label: t('Location', 'Localização') },
++  { value: 'poll', label: t('Poll', 'Enquete') },
++  { value: 'forward', label: t('Forward', 'Encaminhar') },
+ ]
+ 
+ type ScheduleAction = 'pause' | 'resume' | 'cancel'
+@@ -246,8 +247,11 @@ function ScheduleTable({ device }: { device: string }) {
+   return (
+     <div className="flex flex-col gap-4">
+       <PageHeader
+-        title="Scheduled"
+-        description="Delayed and recurring WhatsApp sends for the selected device."
++        title={t('Scheduled', 'Agendamentos')}
++        description={t(
++          'Delayed and recurring WhatsApp sends for the selected device.',
++          'Envios agendados e recorrentes do WhatsApp para o dispositivo selecionado.',
++        )}
+         actions={
+           <ToggleGroup
+             type="single"
+@@ -274,7 +278,7 @@ function ScheduleTable({ device }: { device: string }) {
+           <Search className="text-muted-foreground absolute top-2.5 left-2 size-4" />
+           <Input
+             className="pl-8"
+-            placeholder="Search recipient or message"
++            placeholder={t('Search recipient or message', 'Buscar destinatário ou mensagem')}
+             value={search}
+             onChange={(event) => {
+               setSearch(event.target.value)
+@@ -289,11 +293,11 @@ function ScheduleTable({ device }: { device: string }) {
+             setOffset(0)
+           }}
+         >
+-          <SelectTrigger className="w-44" aria-label="Message type">
++          <SelectTrigger className="w-44" aria-label={t('Message type', 'Tipo de mensagem')}>
+             <SelectValue />
+           </SelectTrigger>
+           <SelectContent>
+-            <SelectItem value="all">All types</SelectItem>
++            <SelectItem value="all">{t('All types', 'Todos os tipos')}</SelectItem>
+             {MESSAGE_TYPES.map((type) => (
+               <SelectItem key={type.value} value={type.value}>
+                 {type.label}
+@@ -319,7 +323,7 @@ function ScheduleTable({ device }: { device: string }) {
+       {query.data && rows.length === 0 && (
+         <EmptyState
+           icon={CalendarClock}
+-          title="No schedules"
++          title={t('No schedules', 'Nenhum agendamento')}
+           hint={
+             status === 'all' && messageType === 'all' && !search
+               ? 'Use Send later from a message form to create one.'
+@@ -363,7 +367,7 @@ function ScheduleTable({ device }: { device: string }) {
+               onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))}
+             >
+               <ChevronLeft data-icon="inline-start" />
+-              Previous
++              {t('Previous', 'Anterior')}
+             </Button>
+             <Button
+               variant="outline"
+@@ -371,7 +375,7 @@ function ScheduleTable({ device }: { device: string }) {
+               disabled={offset + PAGE_SIZE >= total}
+               onClick={() => setOffset(offset + PAGE_SIZE)}
+             >
+-              Next
++              {t('Next', 'Próximo')}
+               <ChevronRight data-icon="inline-end" />
+             </Button>
+           </div>
+diff --git a/src/pages/settings.tsx b/src/pages/settings.tsx
+index b8b90cb..f25dd16 100644
+--- a/src/pages/settings.tsx
++++ b/src/pages/settings.tsx
+@@ -1,3 +1,5 @@
++import { t } from '@/lib/worki-language'
++import { LanguageSelect } from '@/components/shared/language-select'
+ import { useTheme } from 'next-themes'
+ import { PageHeader } from '@/components/shared/page-header'
+ import { Button } from '@/components/ui/button'
+@@ -25,27 +27,49 @@ export default function SettingsPage() {
+   return (
+     <div className="flex max-w-2xl flex-col gap-4">
+       <PageHeader
+-        title="Settings"
+-        description="Dashboard connection, server info and health, and appearance."
++        title={t('Settings', 'Configurações')}
++        description={t(
++          'Dashboard connection, server info and health, and appearance.',
++          'Conexão do painel, informações e saúde do servidor e aparência.',
++        )}
+       />
+ 
+       <Card>
+         <CardHeader>
+-          <CardTitle>Connection</CardTitle>
+-          <CardDescription>Where this dashboard sends its requests</CardDescription>
++          <CardTitle>{t('Display language', 'Idioma do painel')}</CardTitle>
++          <CardDescription>
++            {t(
++              'Choose your preferred language for this browser.',
++              'Escolha o idioma de sua preferência para este navegador.',
++            )}
++          </CardDescription>
++        </CardHeader>
++        <CardContent>
++          <LanguageSelect />
++        </CardContent>
++      </Card>
++
++      <Card>
++        <CardHeader>
++          <CardTitle>{t('Connection', 'Conexão')}</CardTitle>
++          <CardDescription>
++            {t('Where this dashboard sends its requests', 'Destino das solicitações deste painel')}
++          </CardDescription>
+         </CardHeader>
+         <CardContent className="flex flex-col gap-3 text-sm">
+           <div className="flex justify-between gap-4">
+-            <span className="text-muted-foreground">Server</span>
++            <span className="text-muted-foreground">{t('Server', 'Servidor')}</span>
+             <span className="truncate font-mono">{baseUrl}</span>
+           </div>
+           <div className="flex justify-between gap-4">
+-            <span className="text-muted-foreground">Username</span>
+-            <span className="font-mono">{username || '— (no basic auth)'}</span>
++            <span className="text-muted-foreground">{t('Username', 'Usuário')}</span>
++            <span className="font-mono">
++              {username || t('— (no basic auth)', '— (sem autenticação básica)')}
++            </span>
+           </div>
+           <div>
+             <Button variant="outline" size="sm" onClick={disconnect}>
+-              Disconnect
++              {t('Disconnect', 'Desconectar')}
+             </Button>
+           </div>
+         </CardContent>
+@@ -53,28 +77,37 @@ export default function SettingsPage() {
+ 
+       <Card>
+         <CardHeader>
+-          <CardTitle>Server</CardTitle>
+-          <CardDescription>Reported by GET /app/info</CardDescription>
++          <CardTitle>{t('Server', 'Servidor')}</CardTitle>
++          <CardDescription>
++            {t('Reported by GET /app/info', 'Informado por GET /app/info')}
++          </CardDescription>
+         </CardHeader>
+         <CardContent className="flex flex-col gap-3 text-sm">
+           {infoLoading && <Skeleton className="h-20" />}
+           {infoError && (
+             <p className="text-muted-foreground">
+-              This server does not expose /app/info yet (needs the cross-origin enablers update).
++              {t(
++                'This server does not expose /app/info yet (needs the cross-origin enablers update).',
++                'Este servidor ainda não disponibiliza /app/info (precisa de uma atualização).',
++              )}
+             </p>
+           )}
+           {info && (
+             <>
+               <div className="flex justify-between gap-4">
+-                <span className="text-muted-foreground">Version</span>
++                <span className="text-muted-foreground">{t('Version', 'Versão')}</span>
+                 <span className="font-mono">{info.version}</span>
+               </div>
+               <div className="flex justify-between gap-4">
+-                <span className="text-muted-foreground">Device OS name</span>
++                <span className="text-muted-foreground">
++                  {t('Device OS name', 'Sistema operacional do dispositivo')}
++                </span>
+                 <span className="font-mono">{info.os}</span>
+               </div>
+               <div className="flex justify-between gap-4">
+-                <span className="text-muted-foreground">Max image / file / video</span>
++                <span className="text-muted-foreground">
++                  {t('Max image / file / video', 'Limite de imagem / arquivo / vídeo')}
++                </span>
+                 <span className="font-mono">
+                   {formatBytes(info.max_image_size)} / {formatBytes(info.max_file_size)} /{' '}
+                   {formatBytes(info.max_video_size)}
+@@ -89,17 +122,17 @@ export default function SettingsPage() {
+ 
+       <Card>
+         <CardHeader>
+-          <CardTitle>Appearance</CardTitle>
++          <CardTitle>{t('Appearance', 'Aparência')}</CardTitle>
+         </CardHeader>
+         <CardContent>
+           <Select value={theme} onValueChange={setTheme}>
+             <SelectTrigger className="w-44">
+-              <SelectValue placeholder="Theme" />
++              <SelectValue placeholder={t('Theme', 'Tema')} />
+             </SelectTrigger>
+             <SelectContent>
+-              <SelectItem value="light">Light</SelectItem>
+-              <SelectItem value="dark">Dark</SelectItem>
+-              <SelectItem value="system">System</SelectItem>
++              <SelectItem value="light">{t('Light', 'Claro')}</SelectItem>
++              <SelectItem value="dark">{t('Dark', 'Escuro')}</SelectItem>
++              <SelectItem value="system">{t('System', 'Sistema')}</SelectItem>
+             </SelectContent>
+           </Select>
+         </CardContent>
